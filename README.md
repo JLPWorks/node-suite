@@ -2,123 +2,123 @@
 Comfyui nodes created for my personal workflows.
 
 ## Nodes
-**PassAny**
+**PassAny: **
 If `pass` is enabled, the input is passed through; otherwise, `None` is returned.
 
-**MatchBatch**
+**MatchBatch: **
 Make the batch sizes of the input tensor objects match.
 
-**MaskedScale**
+**MaskedScale: **
 Scale the masked areas within the image.
 
-**ImageRotate**
+**ImageRotate: **
 Rotate the image using `Pillow`.
 
-**MaskRotate**
+**MaskRotate: **
 Same as above but for masks.
 
-**SeparateMasks**
+**SeparateMasks: **
 Split the input mask using `OpenCV`.
 
-**RemoveAlpha**
+**RemoveAlpha: **
 Remove the alpha channel from the input and add a black background to avoid artifacts.
 
-**CropZeros**
+**CropZeros: **
 Crop away areas with a value of zero (pure black or transparent). Increase `tolerance` for the areas above zero.
 
-**Base64ToMask**
+**Base64ToMask: **
 Convert Base64 into a mask.
 
-**MaskToBase64**
+**MaskToBase64: **
 Convert the mask into Base64.
 
-**CropInpaintRegion**
+**CropInpaintRegion: **
 Inspired by [lquesada/ComfyUI-Inpaint-CropAndStitch](https://github.com/lquesada/ComfyUI-Inpaint-CropAndStitch).
 This node will crop the inpainting regions based on the bounding box of the input masks (multiplied by `context_factor`) and then scale them to the `output_size`. Increasing `blending_pixels` will blur the masks. If `combine_masks_for_bbox` is on, the node will combine the masks before cropping.
 
-**PasteInpaintRegion**
+**PasteInpaintRegion: **
 Paste the cropped regions back to the image.
 
-**CreateInpaintRef**
+**CreateInpaintRef: **
 Stitch a copy of the image above onto itself as the inpainting reference (to keep consistency). If the input is a mask, the node will expand it instead.
 
-**RemoveInpaintRef**
+**RemoveInpaintRef: **
 Crop out the inpainting reference from the input.
 
-**Detailer**
+**Detailer: **
 A pipeline that combines the nodes above (with a KSampler).
 
-**TwoPassDetailer**
+**TwoPassDetailer: **
 Ditto. But with a second pass.
 
-**TextConcat**
+**TextConcat: **
 Text concatenation node with text replacement.
 
-**MaskReplace**
+**MaskReplace: **
 Replace a mask with another one that matches its bounding box. If `decompose_mask` is on, the node will run `SeparateMasks` before the process.
 
-**CombineBatch**
+**CombineBatch: **
 Combine tensor objects into one. The input tensors must have the same shape.
 
-**SliceBatch**
+**SliceBatch: **
 Slice the input tensor object.
 
-**PreviewImageMask**
+**PreviewImageMask: **
 Preview node with an optional mask input.
 
-**ShapeMask**
+**ShapeMask: **
 Create a shape mask.
 
-**TileMask**
+**TileMask: **
 Create tile masks.
 
-**CropEditor**
+**CropEditor: **
 A simple editor written in JavaScript for cropping the image connected to the node. The image must be loaded first (e.g. via preview node).
 
-**MaskEditor**
+**MaskEditor: **
 Similar to the editor above, but used for creating masks.
 
-**MaskDrawer**
+**MaskDrawer: **
 Another mask editor but used for drawing masks. The drawn mask will be converted into Base64.
 
-**CompareAny**
+**CompareAny: **
 Compare the two inputs and return a boolean.
 
-**MathOps**
+**MathOps: **
 Perform math operations with the two inputs.
 
-**ScaleWithBypass**
+**ScaleWithBypass: **
 Scaling node with a bypass option.
 
-**LoadImageIndexed**
+**LoadImageIndexed: **
 Load images from a folder with indices. 
 Due to the recent updates, the folder must be located within `/output`, `/input`, or `/temp`.
 
-**ExpandCanvas**
+**ExpandCanvas: **
 Expand the canvas of an image or mask with input color.
 
-**ParamPresets**
+**ParamPresets: **
 A simple node that stores parameter presets (parameters are separated by `,`) and returns a `list`.
 
-**IndexAny**
+**IndexAny: **
 Perform indexing with any indexable object.
 
-**MaskedEdge**
+**MaskedEdge: **
 Create edge lines around the masked area.
 
-**ConvertRGB**
+**ConvertRGB: **
 Convert RGB value into hexadecimal or decimal.
 
-**CleanMask**
+**CleanMask: **
 Filter out the masked areas smaller than `min_area^2` pixels using `OpenCV`.
 
-**FillHoles**
+**FillHoles: **
 Fill mask holes smaller than `max_area^2` pixels. Similar to the operation above but the filtered tensor is added to the original.
 
-**ImageCompositeAlpha**
+**ImageCompositeAlpha: **
 Image compositing node with an alpha input.
 
-**MaskBlur**
+**MaskBlur: **
 The same effect with `blending_pixels` of `CropInpaintRegion`.
 
 ## Installation
