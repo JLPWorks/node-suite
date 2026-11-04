@@ -39,7 +39,8 @@ NODE_CLASS_MAPPINGS = {
     "JANS_CleanMask": JANS_CleanMask,
     "JANS_FillHoles": JANS_FillHoles,
     "JANS_ImageCompositeAlpha": JANS_ImageCompositeAlpha,
-    "JANS_MaskBlur": JANS_MaskBlur
+    "JANS_MaskBlur": JANS_MaskBlur,
+    "JANS_Base64FromClipboard": JANS_Base64FromClipboard
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
@@ -81,7 +82,8 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "JANS_CleanMask": "CleanMask",
     "JANS_FillHoles": "FillHoles",
     "JANS_ImageCompositeAlpha": "ImageCompositeAlpha",
-    "JANS_MaskBlur": "MaskBlur"
+    "JANS_MaskBlur": "MaskBlur",
+    "JANS_Base64FromClipboard": "Base64FromClipboard"
 }
 
 WEB_DIRECTORY = "./js"

@@ -1706,3 +1706,19 @@ class JANS_MaskBlur:
             out[i] = torch.from_numpy(mask_np).to(device=mask.device, dtype=mask.dtype)
         
         return (out,)
+        
+class JANS_Base64FromClipboard:
+    @classmethod
+    def INPUT_TYPES(s):
+        return {
+            "required": {
+                "base64_string": ("STRING", {"multiline": True, "default": ""}),
+            },
+        }
+    RETURN_TYPES = ("STRING",)
+    FUNCTION = "execute"
+    CATEGORY = "JANS"
+    DESCRIPTION = ""
+
+    def execute(self, base64_string):
+        return (base64_string,)
