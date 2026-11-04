@@ -1,8 +1,8 @@
 export function screenToCanvas(e, canvas) {
 	const bounds = canvas.getBoundingClientRect();
 	return {
-		(e.clientX - bounds.left) * (canvas.width  / bounds.width),
-		(e.clientY - bounds.top)  * (canvas.height / bounds.height),
+		x: (e.clientX - bounds.left) * (canvas.width  / bounds.width),
+		y: (e.clientY - bounds.top)  * (canvas.height / bounds.height),
 	};
 }
 
