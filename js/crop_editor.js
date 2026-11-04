@@ -121,6 +121,11 @@ function openCropEditor(node, imageSrc, values = []) {
 		const scale   = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight, 1);
 		canvas.width  = Math.round(img.naturalWidth  * scale);
 		canvas.height = Math.round(img.naturalHeight * scale);
+		
+		canvas.style.width      = canvas.width  + "px";
+		canvas.style.height     = canvas.height + "px";
+		canvas.style.alignSelf  = "center";
+		canvas.style.flexShrink = "0";
 
 		canvas._s    = scale;
 		canvas._img  = img;
