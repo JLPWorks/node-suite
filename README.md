@@ -21,7 +21,7 @@ Same as above but for masks.
 Split the input mask using `OpenCV`.
 
 **RemoveAlpha**: 
-Remove the alpha channel from the input and add a black background to avoid artifacts.
+Remove the alpha channel from the input and apply a black background to avoid artifacts.
 
 **CropZeros**: 
 Crop away areas with a value of zero (pure black or transparent). Increase `tolerance` for the areas above zero.
@@ -120,6 +120,9 @@ Image compositing node with an alpha input.
 
 **MaskBlur**: 
 The same effect with `blending_pixels` of `CropInpaintRegion`.
+
+**Base64FromClipboard**: 
+Convert the image data from the clipboard into Base64.
 
 ## Installation
 Clone the project, then
